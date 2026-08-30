@@ -1,0 +1,41 @@
+import '../GradeScale.dart';
+
+final List<GradeScale> defaultGradeScales = [
+  GradeScale(name: "EUI", scale: {
+    "A+" : 4,
+    "A" : 3.7,
+    "A-" : 3.4,
+    "B+" : 3.2,
+    "B" : 3,
+    "B-" : 2.8,
+    "C+" : 2.6,
+    "C" : 2.4,
+    "C-" : 2.2,
+    "D+" : 2,
+    "D" : 1.5,
+    "D-" : 1,
+    "F" : 0,
+    "FF" : 0,
+    "ABS" : 0,
+    "P" : 0,
+    "I" : 0,
+  }),
+  GradeScale(name: "Default", scale: {
+    "A+" : 4,
+    "A": 4,
+    "A-" : 3.7,
+    "B+" : 3.4,
+    "B" : 3.2,
+    "B-" : 3,
+    "C+" : 2.8,
+    "C" : 2.6,
+    "C-" : 2.4,
+    "D+" : 2.2,
+    "D" : 2,
+    "D-" : 1.5,
+    "F" : 0,
+    "FF" : 0,
+    "ABS" : 0,
+    "I" : 0,
+  })
+];
