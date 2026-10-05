@@ -73,6 +73,7 @@ class _DeletexsemestersdialogState extends State<Deletexsemestersdialog> {
   Widget build(BuildContext context) {
     final cubit = context.read<GradeCubit>();
     return FloatingActionButton(
+      tooltip: "Delete Many Semesters",
       backgroundColor: Theme.of(context).brightness == Brightness.dark ? AppColors.darkRedButton : AppColors.lightRedButton,
       mini: true,
       onPressed: () => openDialog(context, cubit),

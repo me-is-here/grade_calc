@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:grade_calc/modules/Semester.dart';
+import 'package:grade_calc/theme/AppColors.dart';
 
 class Overview extends StatelessWidget {
   const Overview({super.key, required this.totalSemesters, required this.cgpa, required this.totalCreditHour, required this.totalSubjects});
@@ -15,6 +16,7 @@ class Overview extends StatelessWidget {
         padding: EdgeInsets.all(15),
         width: double.infinity,
         decoration: BoxDecoration(
+          color: Theme.of(context).brightness == Brightness.light ? AppColors.lightStatices : AppColors.darkStatices,
           border: Border.all(width: 2),
           borderRadius: BorderRadius.circular(12),
         ),

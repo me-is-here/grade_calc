@@ -12,12 +12,11 @@ import 'package:grade_calc/repository/gradeRepository.dart';
 class GradeCubit extends Cubit<GradeState> {
   final Graderepository repository;
 
-
-  GradeCubit(this.repository) : super(GradeState(semesters: repository.loadSemesters(), selectedGradeScale: repository.loadGradeScale() ?? defaultGradeScales.first, theme: ThemeMode.light, privacyMode: repository.loadPrivacyMode()),);
+  GradeCubit(this.repository) : super(GradeState(semesters: repository.loadSemesters(), selectedGradeScale: repository.loadGradeScale() ?? defaultGradeScales.first, theme: ThemeMode.light, privacyMode: repository.loadPrivacyMode(), customScales: repository.loadCusomScales(), privacyCover: repository.loadPrivacyCover()),);
 
   void addSemester({String? name, }) {
     final semesters = List<Semester>.from(state.semesters);
-    semesters.add(Semester(name: name ?? "----Semester ${semesters.length + 1}----",),);
+    semesters.add(Semester(name: name ?? "Semester ${semesters.length + 1}",),);
     emit(state.copyWith(semesters: semesters,),);
     repository.saveSemesters(semesters);
   }
@@ -46,17 +45,38 @@ class GradeCubit extends Cubit<GradeState> {
     repository.saveSemesters(semesters);
   }
 
+  void updateGradeScale(GradeScale scale){
+    clearGrades();
+    emit(state.copyWith(selectedGradeScale: scale));
+    repository.saveGradeScale(scale);
+  }
+
+  void addNewScale(GradeScale scale){
+    final scales = List<GradeScale>.from(state.customScales);
+    scales.add(scale);
+    emit(state.copyWith(customScales: scales));
+    updateGradeScale(scale);
+    repository.saveCustomScales(scales);
+  }
+
+  void removeGradeScale(GradeScale scale){
+    final scales = List<GradeScale>.from(state.customScales);
+    scales.remove(scale);
+    emit(state.copyWith(customScales: scales));
+    repository.saveCustomScales(scales);
+  }
+
   int get totalCreditHour {
     int total = 0;
     for (final semester in state.semesters) {
-      total += semester.calcCreditHours();}
+      total += semester.calcCreditHours(incompleteGrade: state.selectedGradeScale.incompleteGrade, passOnlyGrade: state.selectedGradeScale.passOnlyGrade);}
     return total;
   }
 
   double get totalPoints {
     double total = 0;
     for (final semester in state.semesters) {
-      total += semester.calcPoints(grades: state.selectedGradeScale.scale,);
+      total += semester.calcPoints(scale: state.selectedGradeScale,);
     }
     return total;
   }
@@ -70,7 +90,7 @@ class GradeCubit extends Cubit<GradeState> {
     int total = 0;
     for(final semester in state.semesters){
       for(final subject in semester.subjects){
-        total += subject.creditHours == null || subject.grade == 'I' || subject.grade == null ? 0 : 1;
+        total += subject.creditHours == null || subject.grade == state.selectedGradeScale.incompleteGrade || subject.grade == null ? 0 : 1;
       }
     }
     return total;
@@ -80,7 +100,19 @@ class GradeCubit extends Cubit<GradeState> {
     List<Semester> total = [];
     for(final semester in state.semesters){
       for(final subject in semester.subjects){
-        if(subject.creditHours != null && subject.grade != 'I' && subject.grade != null){
+        if(subject.creditHours != null && subject.grade != state.selectedGradeScale.incompleteGrade && subject.grade != null){
+          total.add(semester);
+          break;
+        }
+      }
+    }
+    return total;
+  }
+  List<Semester> get totalSemestersWithIncomplete{
+    List<Semester> total = [];
+    for(final semester in state.semesters){
+      for(final subject in semester.subjects){
+        if(subject.creditHours != null && subject.grade != null && subject.creditHours != 0){
           total.add(semester);
           break;
         }
@@ -111,7 +143,6 @@ class GradeCubit extends Cubit<GradeState> {
     repository.saveSemesters(semesters);
   }
   
-  
   void updateSubject({required String name, required int? creditHours, required String? grade, required int subjectIndex, required int semesterIndex,}) {
     final semesters = List<Semester>.from(state.semesters);
     final semester = semesters[semesterIndex];
@@ -124,18 +155,10 @@ class GradeCubit extends Cubit<GradeState> {
     repository.saveSemesters(semesters);
   }
 
-  void updateGrade(String grade, double points,) {
-    final newGrades = Map<String, double>.from(state.selectedGradeScale.scale,);
-    newGrades[grade] = points;
-    final newScale = GradeScale(name: state.selectedGradeScale.name, scale: newGrades,);
-    emit(state.copyWith(selectedGradeScale: newScale,),);
-    repository.saveGradeScale(newScale);
-  }
-
   void updateSemester({required int semesterIndex, String? name, List<Subject>? subjects}){
     final semesters = List<Semester>.from(state.semesters);
     semesters[semesterIndex] = semesters[semesterIndex].copyWith(name: name, subjects: subjects,);
-    emit(GradeState(semesters: semesters, selectedGradeScale: state.selectedGradeScale, theme: state.theme, privacyMode: state.privacyMode));
+    emit(state.copyWith(semesters: semesters));
     repository.saveSemesters(semesters);
   }
 
@@ -170,7 +193,7 @@ class GradeCubit extends Cubit<GradeState> {
     final int start = state.semesters.length - numberOfSemesters;
     final List<Semester> semesters = List.from(state.semesters);
     semesters.removeRange(start, semesters.length);
-    emit(GradeState(semesters: semesters, selectedGradeScale: state.selectedGradeScale, theme: state.theme, privacyMode: state.privacyMode));
+    emit(state.copyWith(semesters: semesters));
     repository.saveSemesters(semesters);
   }
   
@@ -180,8 +203,8 @@ class GradeCubit extends Cubit<GradeState> {
     for (final semester in state.semesters) {
       for (final subject in semester.subjects) {
         if (subject.creditHours == null) continue;
-        final grade = hypotheticalGrades[subject.id] ?? (state.privacyMode ? "I" : subject.grade);
-        if (grade == null || grade == 'I') continue;
+        final grade = hypotheticalGrades[subject.id] ?? (state.privacyMode ? state.selectedGradeScale.incompleteGrade : subject.grade);
+        if (grade == null || grade == state.selectedGradeScale.incompleteGrade) continue;
         points += subject.creditHours! * state.selectedGradeScale.scale[grade]!;
         creditHours += subject.creditHours!;
       }
@@ -209,8 +232,41 @@ class GradeCubit extends Cubit<GradeState> {
     repository.savePrivacyMode(state.privacyMode);
   }
 
+  void savePrivacyCover(String privacyCover){
+    emit(state.copyWith(privacyCover: privacyCover));
+    repository.savePrivacyCover(privacyCover);
+  }
+
+  void clearGrades(){
+    final semesters = state.semesters.map(
+      (semester){
+        return semester.copyWith(
+          subjects: semester.subjects.map(
+            (subject){
+              return subject.copyWithNull(creditHours: subject.creditHours);
+            }
+          ).toList()
+        );
+      }
+    ).toList();
+    emit(state.copyWith(semesters: semesters));
+    repository.saveSemesters(semesters);
+  }
+
+  void clearCreaditHours(){
+    final semesters = state.semesters.map(
+      (semester) => semester.copyWith(
+        subjects: semester.subjects.map(
+          (subject) => subject.copyWithNull(grade: subject.grade)
+        ).toList()
+      )
+    ).toList();
+    emit(state.copyWith(semesters: semesters));
+    repository.saveSemesters(semesters);
+  }
+
   Future<void> clearState() async{
     await repository.clearState();
-    emit(GradeState(semesters: [], selectedGradeScale: defaultGradeScales.first, theme: ThemeMode.light, privacyMode: false));
+    emit(GradeState(semesters: [], selectedGradeScale: defaultGradeScales.first, theme: ThemeMode.light, privacyMode: false, customScales: [], privacyCover: "***"));
   }
 }

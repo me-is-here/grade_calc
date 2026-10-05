@@ -17,6 +17,7 @@ class _WhatIfState extends State<WhatIf> {
     final state = context.watch<GradeCubit>().state;
     final currentCGPA = context.read<GradeCubit>().state.privacyMode ? 0 : cubit.cgpa;
     final whatIfCGPA = cubit.calculateWhatIf(hypotheticalGrades: hypotheticalGrades,);
+    final totalSemestersWithIncomplete = cubit.totalSemestersWithIncomplete;
     return Scaffold(
       body: SingleChildScrollView(
         child: Column(
@@ -56,8 +57,16 @@ class _WhatIfState extends State<WhatIf> {
                   ),
                 ],
               ),
-            ),            // Subjects
-            ...cubit.totalSemesters.map(
+            ),
+            if(totalSemestersWithIncomplete.isEmpty) Text(
+              "There is nothing to see here yet! \ncome back when you fill atleast one subject",
+              textAlign: TextAlign.center,
+              style: TextStyle(
+                fontSize: 16,
+                fontWeight: FontWeight.w600,
+              ),
+            ),
+            ...totalSemestersWithIncomplete.map(
               (semester) {
                 return Card(
                   margin: EdgeInsets.all(7.5),
@@ -71,13 +80,13 @@ class _WhatIfState extends State<WhatIf> {
                       ),
                       title: Text(semester.name),
                       children: [
-                        ...semester.availableSubjects.map(
+                        ...semester.subjects.map(
                           (subject) {
                             if (subject.grade == null || subject.creditHours == null || subject.grade == 'P' || subject.creditHours == 0) {return const SizedBox();}
-                            final selectedGrade = hypotheticalGrades[subject.id] ?? (context.read<GradeCubit>().state.privacyMode ? "I" : subject.grade);
+                            final selectedGrade = hypotheticalGrades[subject.id] ?? (context.read<GradeCubit>().state.privacyMode ? state.selectedGradeScale.incompleteGrade : subject.grade);
                             return ListTile(
                               title: Text(subject.name),
-                              subtitle: Text("Current: ${context.read<GradeCubit>().state.privacyMode ? "***" : subject.grade}",),
+                              subtitle: Text("Current: ${context.read<GradeCubit>().state.privacyMode ? state.privacyCover : subject.grade}",),
                               trailing: DropdownButton<String>(
                                 menuMaxHeight: 150,
                                 value: selectedGrade,

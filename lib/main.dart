@@ -10,7 +10,7 @@ import 'package:grade_calc/pages/grades.dart';
 import 'package:grade_calc/theme/AppTheme.dart';
 import 'package:hive_ce_flutter/hive_ce_flutter.dart';
 
-//  flutter build apk --release
+// flutter build apk --release
 // flutter build apk --release --split-per-abi
 
 void main() async {

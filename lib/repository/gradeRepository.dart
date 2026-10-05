@@ -41,6 +41,25 @@ class Graderepository {
     return privacyMode ?? false;
   }
 
+  Future<void> saveCustomScales(List<GradeScale> scales) async{
+    await _box.put("customScales", scales);
+  }
+
+  List<GradeScale> loadCusomScales() {
+    final data = _box.get("customScales");
+    if (data == null) return [];
+    return List<GradeScale>.from(data);
+  }
+
+  Future<void> savePrivacyCover(String privacyCover) async {
+    await _box.put("privacyCover", privacyCover);
+  }
+
+  String loadPrivacyCover(){
+    String? cover = _box.get("privacyCover");
+    return cover ?? "***";
+  }
+
   ThemeMode loadTheme(){
     final theme = _box.get("themeMode");
     return theme == "dark" ? ThemeMode.dark : ThemeMode.light;

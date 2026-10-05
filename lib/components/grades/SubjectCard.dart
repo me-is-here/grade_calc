@@ -81,6 +81,7 @@ class _SubjectcardState extends State<Subjectcard> {
       decoration: BoxDecoration(
         color: Theme.of(context).brightness == Brightness.dark ? AppColors.darkSubject : AppColors.lightSubject,
         border: Border.all(width: 1.5),
+        borderRadius: BorderRadius.circular(10),
       ),
       child: Column(
         children: [

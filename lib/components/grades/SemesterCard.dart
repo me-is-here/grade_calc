@@ -6,6 +6,7 @@ import 'package:flutter_slidable/flutter_slidable.dart';
 
 import 'package:grade_calc/components/grades/SubjectCard.dart';
 import 'package:grade_calc/cubit/GradeCubit.dart';
+import 'package:grade_calc/modules/GradeScale.dart';
 import 'package:grade_calc/modules/Semester.dart';
 import 'package:grade_calc/theme/AppColors.dart';
 
@@ -13,11 +14,11 @@ class Semestercard extends StatefulWidget {
   const Semestercard({
     super.key,
     required this.semesterIndex,
-    required this.gradePoints,
+    required this.scale,
     required this.semester,
   });
 
-  final Map<String, double> gradePoints;
+  final GradeScale scale;
   final int semesterIndex;
   final Semester semester;
 
@@ -137,9 +138,9 @@ class _SemestercardState extends State<Semestercard> {
             ),
             const SizedBox(height: 10),
             Text(
-              "Total Credit Hours: ${semester.calcCreditHours()}, "
+              "Total Credit Hours: ${semester.calcCreditHours(incompleteGrade: widget.scale.incompleteGrade, passOnlyGrade: widget.scale.passOnlyGrade)}, "
               "Semester GPA: ${semester.calcGPA(
-                grades: widget.gradePoints,
+                scale: widget.scale,
               )}",
             ),
             const SizedBox(height: 10),

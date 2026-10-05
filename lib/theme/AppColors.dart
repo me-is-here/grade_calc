@@ -1,16 +1,18 @@
 import 'package:flutter/material.dart';
 
 class AppColors {
-  static const lightSemester = Color.fromARGB(255, 216, 236, 252);
-  static const lightSubject = Color.fromARGB(255, 205, 247, 239);
-  static const lightGpa = Color(0xFFE8F5E9);
+  static const lightSemester = Color.fromARGB(255, 201, 224, 250);
+  static const lightSubject = Color.fromARGB(255, 156, 202, 255);
+  static final lightGpa  = Colors.blue.shade900;
   static const lightRedButton = Color.fromARGB(255, 248, 93, 93);
+  static const lightStatices = Color.fromARGB(255, 156, 202, 255);
 
 
   static const darkSemester = Color.fromARGB(255, 26, 30, 50);
-  static const darkSubject = Color.fromARGB(255, 24, 44, 64);
+  static const darkSubject = Color.fromARGB(255, 38, 71, 104);
   static const darkGpa = Color.fromARGB(255, 26, 30, 50);
   static const darkRedButton = Color.fromARGB(255, 156, 64, 64);
+  static const darkStatices = Color.fromARGB(255, 38, 71, 104);
 }
 
 //old good colors

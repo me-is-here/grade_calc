@@ -1,5 +1,5 @@
 import 'package:flutter/material.dart';
-import 'package:grade_calc/components/Drawer.dart';
+import 'package:grade_calc/components/utility/Drawer.dart';
 import 'package:grade_calc/tabs/WhatIf.dart';
 import 'package:grade_calc/tabs/howToGetX.dart';
 import 'package:grade_calc/tabs/WhatGotX.dart';

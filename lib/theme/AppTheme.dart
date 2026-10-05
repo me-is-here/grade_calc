@@ -13,7 +13,7 @@ ThemeData lightTheme = ThemeData(
     iconTheme: IconThemeData(color: Colors.white),
   ),
   colorScheme:  ColorScheme.light(
-    primary: Colors.blue,
+    primary: Colors.blue.shade900,
     secondary: Colors.orange,
     surface: Colors.white,
   )

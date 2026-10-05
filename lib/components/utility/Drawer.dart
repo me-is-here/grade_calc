@@ -3,14 +3,12 @@ import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:grade_calc/cubit/GradeCubit.dart';
 import 'package:grade_calc/pages/Calculators.dart';
 import 'package:grade_calc/pages/DashBoard.dart';
-import 'package:grade_calc/pages/GradeConversion.dart';
 import 'package:grade_calc/pages/Grades.dart';
 import 'package:grade_calc/pages/Settings.dart';
 
 enum AppPage{
   grades,
   calculators,
-  gradeConversion,
   dashboard,
   settings,
 } 
@@ -52,19 +50,6 @@ class MyDrawer extends StatelessWidget {
                       context,
                       MaterialPageRoute(
                         builder: (_) => const Grades(),
-                      ),
-                    );
-                  },
-                ),
-              if (currentPage != AppPage.gradeConversion)
-                ListTile(
-                  leading: const Icon(Icons.change_circle),
-                  title: const Text("Default Grade Scale"),
-                  onTap: () {
-                    Navigator.pushReplacement(
-                      context,
-                      MaterialPageRoute(
-                        builder: (_) => const Gradeconversion(),
                       ),
                     );
                   },

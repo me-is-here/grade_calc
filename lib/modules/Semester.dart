@@ -1,3 +1,4 @@
+import 'package:grade_calc/modules/GradeScale.dart';
 import 'package:grade_calc/modules/Subject.dart';
 import 'package:hive_ce/hive_ce.dart';
 import 'package:uuid/uuid.dart';
@@ -13,19 +14,19 @@ class Semester {
   final List<Subject> subjects;
 
   Semester copyWith({String? name, List<Subject>? subjects}) => Semester(id: id, name: name ?? this.name, subjects: subjects ?? this.subjects);
-  int calcCreditHours(){
+  int calcCreditHours({required String incompleteGrade, required String passOnlyGrade}){
     int total = 0;
     for(final subject in subjects){
-      if(subject.creditHours == null || subject.grade == 'I' || subject.grade == null)continue;
+      if(subject.creditHours == null || subject.grade == incompleteGrade || subject.grade == passOnlyGrade || subject.grade == null)continue;
       total += subject.creditHours!;
     }
     return total;
   }
-  double calcPoints({required Map<String, double> grades}){
+  double calcPoints({required GradeScale scale}){
     double total = 0;
     for(final subject in subjects){
-      if(subject.grade == null || subject.creditHours == null || subject.grade == 'I')continue;
-      total += subject.creditHours! * grades[subject.grade]!;
+      if(subject.grade == null || subject.creditHours == null || subject.grade == scale.incompleteGrade || subject.grade == scale.passOnlyGrade)continue;
+      total += subject.creditHours! * scale.scale[subject.grade]!;
     }
     return total;
   }
@@ -39,8 +40,8 @@ class Semester {
     }
     return s;
   }
-  String calcGPA({required Map<String, double> grades}){
-    double semseterGPA = calcCreditHours() == 0 ? 0 : calcPoints(grades: grades)/calcCreditHours();
+  String calcGPA({required GradeScale scale}){
+    double semseterGPA = calcCreditHours(incompleteGrade: scale.incompleteGrade, passOnlyGrade: scale.passOnlyGrade) == 0 ? 0 : calcPoints(scale: scale)/calcCreditHours(incompleteGrade: scale.incompleteGrade, passOnlyGrade: scale.passOnlyGrade);
     return semseterGPA.toStringAsFixed(2) ;
   }
 }

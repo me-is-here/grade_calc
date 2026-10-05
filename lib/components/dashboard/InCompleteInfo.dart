@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:grade_calc/modules/Semester.dart';
+import 'package:grade_calc/theme/AppColors.dart';
 
 class IncompleteInfo extends StatelessWidget {
   const IncompleteInfo({super.key, required this.incompleteinfo});
@@ -13,6 +14,8 @@ class IncompleteInfo extends StatelessWidget {
         padding: EdgeInsets.symmetric(horizontal: 10),
         decoration: BoxDecoration(
           border: Border.all(width: 2),
+          
+          color: Theme.of(context).brightness == Brightness.light ? AppColors.lightStatices : AppColors.darkStatices,
           borderRadius: BorderRadius.circular(12)
         ),
         child: ExpansionTile(

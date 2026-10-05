@@ -19,17 +19,26 @@ class GradeScaleAdapter extends TypeAdapter<GradeScale> {
     return GradeScale(
       name: fields[0] as String,
       scale: (fields[1] as Map).cast<String, double>(),
+      id: fields[2] as String,
+      incompleteGrade: fields[3] as String,
+      passOnlyGrade: fields[4] as String,
     );
   }
 
   @override
   void write(BinaryWriter writer, GradeScale obj) {
     writer
-      ..writeByte(2)
+      ..writeByte(5)
       ..writeByte(0)
       ..write(obj.name)
       ..writeByte(1)
-      ..write(obj.scale);
+      ..write(obj.scale)
+      ..writeByte(2)
+      ..write(obj.id)
+      ..writeByte(3)
+      ..write(obj.incompleteGrade)
+      ..writeByte(4)
+      ..write(obj.passOnlyGrade);
   }
 
   @override

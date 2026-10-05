@@ -21,10 +21,18 @@ class _WhatgotxState extends State<Whatgotx> {
     totalCreditHours.dispose();
     cgpa.dispose();
   }
-  final TextEditingController creditHours = TextEditingController();
-  final TextEditingController gpa = TextEditingController();
-  final TextEditingController totalCreditHours = TextEditingController();
-  final TextEditingController cgpa = TextEditingController();
+  late final TextEditingController creditHours;
+  late final TextEditingController gpa;
+  late final TextEditingController totalCreditHours;
+  late final TextEditingController cgpa;
+  @override
+  void initState(){
+    super.initState();
+    creditHours = TextEditingController();
+    gpa = TextEditingController();
+    totalCreditHours = TextEditingController();
+    cgpa = TextEditingController();
+  }
   double result = 0;
   void calc(GradeCubit cubit){
     int? newHours = int.tryParse(creditHours.text);
@@ -63,7 +71,7 @@ class _WhatgotxState extends State<Whatgotx> {
                     controller: totalCreditHours,
                     inputFormatters: [
                       FilteringTextInputFormatter.digitsOnly,
-                      LengthLimitingTextInputFormatter(2)
+                      LengthLimitingTextInputFormatter(3)
                     ],
                     decoration: InputDecoration(
                       border: OutlineInputBorder(borderSide: BorderSide(width: 2)),

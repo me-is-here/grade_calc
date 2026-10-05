@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:grade_calc/modules/Subject.dart';
+import 'package:grade_calc/theme/AppColors.dart';
 
 class Gradedistribution extends StatelessWidget {
   const Gradedistribution({super.key, required this.distributionGrades});
@@ -12,6 +13,7 @@ class Gradedistribution extends StatelessWidget {
         padding: EdgeInsets.all(10),
         width: double.infinity,
         decoration: BoxDecoration(
+          color: Theme.of(context).brightness == Brightness.light ? AppColors.lightStatices : AppColors.darkStatices,
           border: Border.all(width: 2),
           borderRadius: BorderRadius.circular(12),
         ),

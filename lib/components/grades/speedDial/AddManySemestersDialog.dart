@@ -284,6 +284,7 @@ class _AddmanysemestersdialogState extends State<Addmanysemestersdialog> {
     return FloatingActionButton(
       onPressed: () => openDialog(context, cubit),
       mini: true,
+      tooltip: "Add Many Semesters",
       heroTag: "Add Many Semester",
       child: const Icon(Icons.library_add),
     );

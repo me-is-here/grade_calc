@@ -1,6 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
-import 'package:grade_calc/components/Drawer.dart';
+import 'package:grade_calc/components/utility/Drawer.dart';
 import 'package:grade_calc/components/dashboard/GradeDistribution.dart';
 import 'package:grade_calc/components/dashboard/HoursDistribution.dart';
 import 'package:grade_calc/components/dashboard/InCompleteInfo.dart';
@@ -28,7 +28,7 @@ class Dashboard extends StatelessWidget {
             child: Column(
               children: [
                 Overview(totalSemesters: totalSemesters, cgpa: cubit.cgpa, totalCreditHour: cubit.totalCreditHour, totalSubjects: cubit.totalSubjects,),
-                Semestersdata(totalSemesters: totalSemesters, scale: state.selectedGradeScale.scale,),
+                Semestersdata(totalSemesters: totalSemesters, scale: state.selectedGradeScale,),
                 Gradedistribution(distributionGrades: distributionGrades,),
                 Hoursdistribution(distributionHours: distributionHours),
                 IncompleteInfo(incompleteinfo: cubit.inCompleteInfo()),

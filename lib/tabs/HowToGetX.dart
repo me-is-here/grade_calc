@@ -19,10 +19,18 @@ class _HowtogetxState extends State<Howtogetx> {
     totalCreditHours.dispose();
     cgpa.dispose();
   }
-  final TextEditingController creditHours = TextEditingController();
-  final TextEditingController gpa = TextEditingController();
-  final TextEditingController totalCreditHours = TextEditingController();
-  final TextEditingController cgpa = TextEditingController();
+  late final TextEditingController creditHours;
+  late final TextEditingController gpa;
+  late final TextEditingController totalCreditHours;
+  late final TextEditingController cgpa;
+  @override
+  void initState(){
+    super.initState();
+    creditHours = TextEditingController();
+    gpa = TextEditingController();
+    totalCreditHours = TextEditingController();
+    cgpa = TextEditingController();
+  }
   double result = 0;
   void calc(GradeCubit cubit){
     int? newHours = int.tryParse(creditHours.text);
@@ -61,7 +69,7 @@ class _HowtogetxState extends State<Howtogetx> {
                     controller: totalCreditHours,
                     inputFormatters: [
                       FilteringTextInputFormatter.digitsOnly,
-                      LengthLimitingTextInputFormatter(2)
+                      LengthLimitingTextInputFormatter(3)
                     ],
                     decoration: InputDecoration(
                       border: OutlineInputBorder(borderSide: BorderSide(width: 2)),
@@ -144,7 +152,7 @@ class _HowtogetxState extends State<Howtogetx> {
               ),
               Text(
                 textAlign: TextAlign.center,
-                (gpa.text == "" ? "" : "You need ${result.toStringAsFixed(2)} ${result > state.selectedGradeScale.scale.values.first || result < 0 ? "in a single semester, \nwhich is impossible" : "in the next semester"}")
+                (gpa.text == "" ? "" : "You need ${result.toStringAsFixed(2)} ${result > state.selectedGradeScale.scale.values.fold(0, (a, b) => a > b ? a : b) || result < 0 ? "in a single semester, \nwhich is impossible" : "in the next semester"}")
               )
             ],
           ),
